@@ -1,6 +1,6 @@
 // Elongated Dodecahedron -- the 4th of the real "5" parallelohedra this
 // app was missing (Cube, Hex Prism, RD, Elongated Dodecahedron, TO --
-// see /home/dicto/Downloads/lattice-primitives.md; RD and TO already
+// see the lattice-primitives notes; RD and TO already
 // ship, Cube is already viewable as RD's own inscribed sub-piece via
 // Lattice Quick-View). Direct user instruction: "fill the registry with
 // remainder of five," scoped as a real, independently placeable

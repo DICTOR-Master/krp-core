@@ -1,6 +1,6 @@
 // Hexagonal Prism -- the 5th and last of the real "5" parallelohedra
 // this app was missing (Fedorov 1885: Cube, Hex Prism, RD, Elongated
-// Dodecahedron, TO -- see /home/dicto/Downloads/lattice-primitives.md).
+// Dodecahedron, TO -- see the lattice-primitives notes).
 // Unlike Elongated Dodecahedron, this is NOT a sub-piece of RD's own
 // lattice -- a flat-top hexagon tiles the plane on its own (no special
 // proportion required, unlike RD's own elongation ratio), extruded
