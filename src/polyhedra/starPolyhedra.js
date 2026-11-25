@@ -188,10 +188,37 @@ greatIcosahedronFaces.forEach((face, faceIdx) => {
 });
 const greatStellatedDodecahedronFaces = giFaceIncidence.map((poleIdxs) => ensureOutward(SKIP_ORDER.map((k) => orderCyclically(poleIdxs, gsdPoles)[k]), gsdPoles));
 const greatStellatedDodecahedronEdges = edgesFromFaces(greatStellatedDodecahedronFaces);
+
+// --- Excavated dodecahedron (DICTO 25 Nov 2026: "kind of a vacuus" - a Vacuus whose pyramids stop short of the centre). A stellation
+// of the icosahedron: a dodecahedron (phi^2 times the standard one, its corners the great stellated dodecahedron's tips) with every
+// face dug in as a pentagonal pit whose five walls lie in face planes of the icosahedron and meet exactly at an icosahedron corner.
+// All 60 faces are equilateral triangles of the outer dodecahedron's edge, so each pit is half a regular pentagonal bipyramid (J13).
+// Exact coordinates (icosahedron corners (0, +-1, +-phi) cyclic); verified below: 32 corners, 90 edges, 60 faces, all edges equal. ---
+const PHI_X = (1 + Math.sqrt(5)) / 2;
+const cyc3 = (v) => [v, [v[1], v[2], v[0]], [v[2], v[0], v[1]]];
+const signs3 = (v) => { const out = []; for (const a of [1, -1]) for (const b of [1, -1]) for (const c of [1, -1]) { const w = [a * v[0], b * v[1], c * v[2]]; if (!out.some((u) => dist(u, w) < 1e-9)) out.push(w); } return out; };
+const exIco = cyc3([0, 1, PHI_X]).flatMap(signs3);
+const exHull = [...signs3([1, 1, 1]), ...cyc3([0, PHI_X, 1 / PHI_X]).flatMap(signs3)].map((v) => v.map((x) => x * PHI_X * PHI_X));
+const exFaces = [];
+exIco.forEach((v, i) => {
+  const u = normalize(v);
+  const near = exHull.map((h, k) => [dot(h, u), k]).sort((a, b) => b[0] - a[0]).slice(0, 5).map((x) => x[1]);
+  const ring = orderCyclically(near, exHull);
+  for (let k = 0; k < 5; k++) exFaces.push([exHull.length + i, ring[k], ring[(k + 1) % 5]]);
+});
+const exVerts0 = [...exHull, ...exIco];
+const exFacesOut = exFaces.map((f) => { const n = cross(sub(exVerts0[f[1]], exVerts0[f[0]]), sub(exVerts0[f[2]], exVerts0[f[0]])); const c = centroidOf(f.map((i) => exVerts0[i])); return dot(n, c) > 0 ? f : [f[0], f[2], f[1]]; });
+const exEdges = edgesFromFaces(exFacesOut);
+const exEdge = dist(exVerts0[exEdges[0][0]], exVerts0[exEdges[0][1]]);
+const exVerts = exVerts0.map((v) => v.map((x) => x / exEdge));
+if (exVerts.length !== 32 || exEdges.length !== 90 || exFacesOut.length !== 60 || exEdges.some(([a, b]) => Math.abs(dist(exVerts[a], exVerts[b]) - 1) > 1e-9))
+  throw new Error('excavated dodecahedron: construction check failed');
+
 export const STAR_POLYHEDRA = {
   GREAT_DODECAHEDRON: makeSpec('GREAT_DODECAHEDRON', 'great dodecahedron', greatDodecahedronFaces.length, D20.vertices, greatDodecahedronEdges, greatDodecahedronFaces),
   SMALL_STELLATED_DODECAHEDRON: makeSpec('SMALL_STELLATED_DODECAHEDRON', 'small stellated dodecahedron', smallStellatedDodecahedronFaces.length, D20.vertices, smallStellatedDodecahedronEdges, smallStellatedDodecahedronFaces),
   GREAT_ICOSAHEDRON: makeSpec('GREAT_ICOSAHEDRON', 'great icosahedron', greatIcosahedronFaces.length, D20.vertices, greatIcosahedronEdges, greatIcosahedronFaces),
+  EXCAVATED_DODECAHEDRON: makeSpec('EXCAVATED_DODECAHEDRON', 'excavated dodecahedron', exFacesOut.length, exVerts, exEdges, exFacesOut),
   GREAT_STELLATED_DODECAHEDRON: makeSpec('GREAT_STELLATED_DODECAHEDRON', 'great stellated dodecahedron', greatStellatedDodecahedronFaces.length, gsdPoles, greatStellatedDodecahedronEdges, greatStellatedDodecahedronFaces),
 };
 export const STAR_POLYHEDRON_IDS = Object.keys(STAR_POLYHEDRA);
