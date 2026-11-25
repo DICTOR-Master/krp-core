@@ -221,7 +221,9 @@ export const STAR_POLYHEDRA = {
   EXCAVATED_DODECAHEDRON: makeSpec('EXCAVATED_DODECAHEDRON', 'excavated dodecahedron', exFacesOut.length, exVerts, exEdges, exFacesOut),
   GREAT_STELLATED_DODECAHEDRON: makeSpec('GREAT_STELLATED_DODECAHEDRON', 'great stellated dodecahedron', greatStellatedDodecahedronFaces.length, gsdPoles, greatStellatedDodecahedronEdges, greatStellatedDodecahedronFaces),
 };
-export const STAR_POLYHEDRON_IDS = Object.keys(STAR_POLYHEDRA);
+// The four Kepler-Poinsot solids (the browser's Kepler-Poinsot group); the excavated dodecahedron is listed on its own.
+export const STAR_POLYHEDRON_IDS = Object.keys(STAR_POLYHEDRA).filter((id) => id !== 'EXCAVATED_DODECAHEDRON');
+export const OTHER_STAR_IDS = ['EXCAVATED_DODECAHEDRON'];
 /**
  * Real, published invariants not derivable from vertices/edges/faces
  * alone the way V/E/F themselves are: the Schläfli symbol (the two
