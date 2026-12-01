@@ -36,6 +36,7 @@ import { GREAT_ICO_ADDITIONS, GREAT_ICO_KITS } from './great-icosahedron.js';
 import { STAR_KITS } from './star-kits.js';
 import { MOSSERI_SADOC_ADDITIONS, MOSSERI_SADOC_ADDITION_IDS } from './mosseri-sadoc.js';
 import { REULEAUX_ADDITIONS, REULEAUX_ADDITION_IDS } from './reuleaux.js';
+import { HEPTA_ADDITIONS, HEPTA_ADDITION_IDS } from './hepta.js';
 import { TRANSITIONAL_ADDITIONS, TRANSITIONAL_IDS } from './transitional.js';
 import { BRIDGE_ADDITIONS, BRIDGE_ADDITION_IDS } from './bridges.js';
 import { STELLATION_ADDITIONS, STELLATION_IDS } from './stellations/index.js';
@@ -71,6 +72,8 @@ export { GREAT_ICO_ADDITIONS, GREAT_ICO_ADDITION_IDS } from './great-icosahedron
 // The Mosseri–Sadoc tiles (DICTO 2026-10-23): t1 and t5, and Hound Tooth (t2) and Tricap (t3) from the DICTO Icosa world; AXE (t6) and Cleo (t4) are kit pieces.
 // The Reuleaux Platonic Solids (DICTO 2026-10-21; DICTO's idea, paper #45): curved bodies, drawn from `curved`, fitted by their corners.
 export { REULEAUX_ADDITIONS, REULEAUX_ADDITION_IDS, REULEAUX_RAW, REULEAUX_Q, reuleauxId } from './reuleaux.js';
+// The DICTO Heptahedra (DICTO 2026-11-30, paper #126): one space-filling heptahedron for each Platonic solid, D I C T O.
+export { HEPTA_ADDITIONS, HEPTA_ADDITION_IDS, HEPTA_SOLID_KEYS, HEPTA_COLOURS, HEPTA_TETRAHEDRON, heptaTetrahedra, heptaPiece, heptaCell, heptaReflected, heptaId } from './hepta.js';
 export { MOSSERI_SADOC_ADDITIONS, MOSSERI_SADOC_ADDITION_IDS, MOSSERI_SADOC_TILES, MOSSERI_SADOC_IDS, mosseriSadocTile } from './mosseri-sadoc.js';
 // The kits: the 13s and the octet's (kits13.js), the CLEO sphere's (DICTO 2026-10-14, cleo-sphere.js), and Cleo Towers and the OG core
 // of Aktis beside it (DICTO 2026-10-20, cleo-towers.js).
@@ -109,6 +112,7 @@ export const POLYHEDRA = {
   ...GREAT_ICO_ADDITIONS,
   ...MOSSERI_SADOC_ADDITIONS,
   ...REULEAUX_ADDITIONS,
+  ...HEPTA_ADDITIONS,
   ...TRANSITIONAL_ADDITIONS,
   ...BRIDGE_ADDITIONS,
   ...STELLATION_ADDITIONS,
@@ -133,6 +137,7 @@ export const POLYHEDRON_IDS = [
   ...KIT13_ADDITION_IDS,
   ...MOSSERI_SADOC_ADDITION_IDS,
   ...REULEAUX_ADDITION_IDS,
+  ...HEPTA_ADDITION_IDS,
   ...TRANSITIONAL_IDS,
   ...BRIDGE_ADDITION_IDS,
   ...STELLATION_IDS,

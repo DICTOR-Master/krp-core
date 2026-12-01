@@ -21,6 +21,7 @@ import { STELLATION_IDS } from './stellations/index.js';
 import { TRANSITIONAL_IDS } from './transitional.js';
 import { MOSSERI_SADOC_IDS } from './mosseri-sadoc.js';
 import { REULEAUX_ADDITION_IDS } from './reuleaux.js';
+import { HEPTA_ADDITION_IDS } from './hepta.js';
 import { RD_TARGET_ADDITION_IDS } from './miscellaneous/rd-targets/index.js';
 import { HEX_TARGET_ADDITION_IDS } from './miscellaneous/hex-targets/index.js';
 // Parallelohedra + Space-Filling Pairs moved up next to the classical
@@ -29,7 +30,7 @@ import { HEX_TARGET_ADDITION_IDS } from './miscellaneous/hex-targets/index.js';
 // companions are headline results, not catch-all add-ons. Wheel faces are
 // keyed by FamilyKey (PolyhedralWheel's FAMILY_FACE_SLOTS), not by this
 // order, so the wheel is unaffected.
-export const FAMILY_ORDER = ['DICTO_TRANSITIONAL', 'REULEAUX_PLATONIC',
+export const FAMILY_ORDER = ['DICTO_TRANSITIONAL', 'REULEAUX_PLATONIC', 'DICTO_HEPTAHEDRA',
   'DELTAHEDRA',
   'PLATONIC',
   'ARCHIMEDEAN',
@@ -76,6 +77,9 @@ export const FAMILY_META = {
   // The Reuleaux Platonic Solids (DICTO 2026-10-21; DICTO's idea, paper #45): the common part of balls on a Platonic solid's corners,
   // radius its diameter (reuleaux.js). A Reuleaux triangle: the curved-sided triangle the bodies are named after.
   REULEAUX_PLATONIC: { label: 'Reuleaux Platonic Solids (#45)', symbol: '◭' },
+  // The DICTO Heptahedra (DICTO 2026-11-30; paper #126): one space-filling heptahedron for each Platonic solid, D I C T O
+  // (hepta.js). A hexagon: the face where a piece meets its point reflection.
+  DICTO_HEPTAHEDRA: { label: 'DICTO Heptahedra (#126)', symbol: '⬣' },
   DELTAHEDRA: { label: 'Deltahedra', symbol: '△' },
   PLATONIC: { label: 'Platonic', symbol: '⬠' },
   ARCHIMEDEAN: { label: 'Archimedean', symbol: '⬡' },
@@ -186,6 +190,7 @@ export const REGULAR_NINE = ['CUBE', 'RHOMBOHEDRON_60', 'LEANING_SQUARE_PRISM', 
 const BASE_IDS = {
   DICTO_TRANSITIONAL: TRANSITIONAL_IDS,
   REULEAUX_PLATONIC: REULEAUX_ADDITION_IDS,
+  DICTO_HEPTAHEDRA: HEPTA_ADDITION_IDS,
   DELTAHEDRA: DELTAHEDRON_IDS,
   PLATONIC: PLATONIC_ADDITION_IDS,
   ARCHIMEDEAN: ARCHIMEDEAN_ADDITION_IDS,
