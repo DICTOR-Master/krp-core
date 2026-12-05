@@ -21,6 +21,7 @@
  * Not yet exact: double-precision coordinates of one member, to be settled exactly later.
  */
 import { specOf } from './stellaJewel.js';
+import { heptaPiece } from './hepta.js';
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -59,17 +60,25 @@ const RAW = {
 export const PENTA_DIE_SCALE = 3.072350852453877;
 /** The shapes, in list order: the die, the symmetry heptahedron, the #126 kinds R, S, A, B, and the mirror twins A' and B' as
  *  pieces of their own (both hands, to build with; DICTO 2026-12-05). */
-export const PENTA_HEPTA_KEYS = ['DIE', 'SYM', 'R', 'S', 'A', 'B', 'A_TWIN', 'B_TWIN'];
-const NAME = { DIE: 'Penta-die', SYM: 'Penta-die symmetry heptahedron', R: 'Penta-die heptahedron R', S: 'Penta-die heptahedron S', A: 'Penta-die heptahedron A', B: 'Penta-die heptahedron B', A_TWIN: "Penta-die heptahedron A′ (mirror twin of A)", B_TWIN: "Penta-die heptahedron B′ (mirror twin of B)" };
+export const PENTA_HEPTA_KEYS = ['DIE', 'SYM', 'R', 'S', 'A', 'B', 'A_TWIN', 'B_TWIN', 'RD_H', 'RD_H_TWIN'];
+// The rhombic dodecahedron's own DICTO heptahedron (DICTO 2026-12-05: "an alternative RD heptahedron that builds the RD and is different
+// to the cube one"; "build that on the same study branch"): each of the RD's 12 rhombi split into 4 triangles from its centre gives 48
+// congruent tetrahedra from the RD's centre (24 and 24 mirror images; corners on a 2-, 4- and 3-fold axis: the RD's smallest symmetry
+// pieces), cut as in #126 (outer corners by a third). RD corners (+-1,+-1,+-1) and (+-2,0,0) etc., edge sqrt 3; shown at edge 1.
+// Fills space with its mirror twin by #126 Corollary 2; 48 of them (24 + 24) build the RD with pits at the cut corners (8/9 of it).
+const RD_TET = [[0, 0, 0], [1, 1, 0], [2, 0, 0], [1, 1, 1]];
+const NAME = { DIE: 'Penta-die', SYM: 'Penta-die symmetry heptahedron', R: 'Penta-die heptahedron R', S: 'Penta-die heptahedron S', A: 'Penta-die heptahedron A', B: 'Penta-die heptahedron B', A_TWIN: "Penta-die heptahedron A′ (mirror twin of A)", B_TWIN: "Penta-die heptahedron B′ (mirror twin of B)" , RD_H: 'RD heptahedron', RD_H_TWIN: 'RD heptahedron (mirror twin)' };
 // Neutral tones (no element colours): slate for the die's regular-face kind R, tans for the others.
-const TONE = { DIE: 0xcebb96, SYM: 0xcebb96, R: 0x8c98aa, S: 0xdecca6, A: 0xc9b084, B: 0xb09268, A_TWIN: 0xa18d6a, B_TWIN: 0x8d7553 };   // twins a shade darker, as in the study's render
+const TONE = { DIE: 0xcebb96, SYM: 0xcebb96, R: 0x8c98aa, S: 0xdecca6, A: 0xc9b084, B: 0xb09268, A_TWIN: 0xa18d6a, B_TWIN: 0x8d7553, RD_H: 0x9fb0a0, RD_H_TWIN: 0x7e8f80 };   // twins a shade darker, as in the study's render
 /** Whether copies of the shape (with its mirror twin where named) fill space. */
-export const PENTA_HEPTA_FILLS = { DIE: false, SYM: false, R: true, S: true, A: 'with its mirror twin', B: 'with its mirror twin', A_TWIN: 'with its mirror twin', B_TWIN: 'with its mirror twin' };
+export const PENTA_HEPTA_FILLS = { DIE: false, SYM: false, R: true, S: true, A: 'with its mirror twin', B: 'with its mirror twin', A_TWIN: 'with its mirror twin', B_TWIN: 'with its mirror twin', RD_H: 'with its mirror twin', RD_H_TWIN: 'with its mirror twin' };
 // A mirror twin: the piece reflected in a plane (x -> -x); its faces are wound outward again below. Any reflection gives the
 // twin up to a turn (the die's own A' and B' are the images of A and B in the face's mirror).
 const twin = ({ vertices, faces }) => ({ vertices: vertices.map(([x, y, z]) => [-x, y, z]), faces });
 RAW.A_TWIN = twin(RAW.A);
 RAW.B_TWIN = twin(RAW.B);
+RAW.RD_H = heptaPiece(RD_TET);
+RAW.RD_H_TWIN = twin(RAW.RD_H);
 
 // Wind every face outward (each shape is convex: outward = away from its centroid).
 function outward(V, faces) {
@@ -86,7 +95,8 @@ export const pentaHeptaId = (key) => `PENTA_DIE_HEPTA_${key}`;
 export const PENTA_HEPTA_ADDITIONS = Object.fromEntries(PENTA_HEPTA_KEYS.map((k) => {
   const id = pentaHeptaId(k), { vertices, faces } = RAW[k];
   const c = k === 'DIE' ? [0, 0, 0] : mean(vertices);
-  const V = vertices.map((v) => sub(v, c).map((x) => x * PENTA_DIE_SCALE));
+  const scale = k.startsWith('RD_') ? 1 / Math.sqrt(3) : PENTA_DIE_SCALE;
+  const V = vertices.map((v) => sub(v, c).map((x) => x * scale));
   const spec = specOf(id, NAME[k], V, outward(V, faces), true, 1);
   return [id, { ...spec, faceColours: spec.faces.map(() => TONE[k]), pentaHepta: { key: k } }];
 }));
