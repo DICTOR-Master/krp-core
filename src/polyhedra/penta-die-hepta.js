@@ -89,6 +89,52 @@ function outward(V, faces) {
   });
 }
 
+/**
+ * The contacts inside the assembled Penta-die (360 pieces; penta-die-contacts.js finds them and the unit test checks this table):
+ * 540 face-to-face contacts, all pentagon on pentagon: 7 classes up to the die's full symmetry Ih, 9 up to its rotations (S on A and
+ * S on A', A on B and A' on B' are mirror images of each other). Coloured by the 9: a piece and its mirror twin then differ in colour
+ * on the two faces where they would otherwise pass for each other (A on S's face that takes A', and so on). "Spoke": two pieces of
+ * one die face, meeting on the triangle (centre, face point, corner); "edge": pieces of two neighbouring die faces, meeting on the
+ * triangle (centre, the die edge). Colours: a neutral categorical palette, labels only (none of the five solids' colours).
+ */
+export const PENTA_DIE_CONTACT_CLASSES = [
+  { id: 'RR', pair: ['R', 'R'], where: 'spoke', colour: 0xf28e2b },          // orange: R on R round a regular face
+  { id: 'RS', pair: ['R', 'S'], where: 'edge', colour: 0x3fb8af },           // teal: R on S across a regular face's edge
+  { id: 'SA', pair: ['S', 'A'], where: 'spoke', colour: 0xff8fb1 },          // pink: S on A in an irregular face
+  { id: "SA'", pair: ['S', 'A_TWIN'], where: 'spoke', colour: 0xd9b77e },    // sand: S on A' (the mirror image of S on A)
+  { id: 'AB', pair: ['A', 'B'], where: 'spoke', colour: 0x9c6a3c },          // brown: A on B in an irregular face
+  { id: "AA'", pair: ['A', 'A_TWIN'], where: 'edge', colour: 0xa3a83a },     // olive: A on A' across an edge of two irregular faces
+  { id: "BB'e", pair: ['B', 'B_TWIN'], where: 'edge', colour: 0x8fa8c8 },    // slate: B on B' across an edge of two irregular faces
+  { id: "BB's", pair: ['B', 'B_TWIN'], where: 'spoke', colour: 0x9b3d63 },   // wine: B on B' at an irregular face's mirror corner
+  { id: "A'B'", pair: ['A_TWIN', 'B_TWIN'], where: 'spoke', colour: 0xbfe3ea }, // ice: A' on B' (the mirror image of A on B)
+];
+/** Faces with no partner inside the die: the hexagon (on the die's surface) and the triangles (pit walls: at a corner, at a face point). */
+export const PENTA_DIE_OPEN_COLOURS = { hex: 0xd2cdc4, cornerPit: 0x6e6e76, facePit: 0x50505a };
+/** Each building piece's faces (the shape's own face indices): its contact class (index into PENTA_DIE_CONTACT_CLASSES) or open kind. */
+const T3 = ['cornerPit', 'cornerPit', 'facePit'];
+export const PENTA_DIE_FACE_CONTACT = {
+  R: [...T3, 0, 1, 'hex', 0],
+  S: [...T3, 1, 2, 3, 'hex'],
+  A: [...T3, 5, 2, 'hex', 4],
+  B: [...T3, 4, 6, 7, 'hex'],
+  A_TWIN: [...T3, 5, 3, 'hex', 8],
+  B_TWIN: [...T3, 8, 6, 7, 'hex'],
+};
+// A pentagon's marked edge, as [i, j] (corner indices in face order): the one it shares with the piece's hexagon (on the die's surface).
+// The R-S face is the one mirror-symmetric pentagon (its two edges from the centre are equal), and R and S each have a mirror there, so
+// a surface mark would also line up for R on R or S on S across it: there the mark is the edge from the centre, leaving the kept corner
+// on R's side and entering it on S's (one edge of the die, seen from its two sides).
+function markedEdge(k, spec, fi) {
+  const f = spec.faces[fi], n = f.length;
+  if ((k === 'R' && fi === 4) || (k === 'S' && fi === 3)) {
+    const kept = spec.vertices.findIndex((_, i) => spec.faces.every((g) => !g.includes(i) || g.length === 5)), at = f.indexOf(kept);
+    return k === 'R' ? [kept, f[(at + 1) % n]] : [f[(at + n - 1) % n], kept];
+  }
+  const hex = spec.faces.find((g) => g.length === 6);
+  for (let i = 0; i < n; i++) { const a = f[i], b = f[(i + 1) % n]; if (hex.includes(a) && hex.includes(b)) return [a, b]; }
+  return null;
+}
+
 /** The Polyhedraverse id of a shape. */
 export const pentaHeptaId = (key) => `PENTA_DIE_HEPTA_${key}`;
 
@@ -98,6 +144,12 @@ export const PENTA_HEPTA_ADDITIONS = Object.fromEntries(PENTA_HEPTA_KEYS.map((k)
   const scale = k.startsWith('RD_') ? 1 / Math.sqrt(3) : PENTA_DIE_SCALE;
   const V = vertices.map((v) => sub(v, c).map((x) => x * scale));
   const spec = specOf(id, NAME[k], V, outward(V, faces), true, 1);
-  return [id, { ...spec, faceColours: spec.faces.map(() => TONE[k]), pentaHepta: { key: k } }];
+  const contact = PENTA_DIE_FACE_CONTACT[k];
+  if (!contact) return [id, { ...spec, faceColours: spec.faces.map(() => TONE[k]), pentaHepta: { key: k } }];
+  // True-contact colours (DICTO 2026-12-05, approved: "TRUE-CONTACT colours plus edge marks"): each pentagon in its contact class's
+  // colour, the hexagon (die surface) light, the triangles (pit walls) dark; each pentagon's mark on one edge (markedEdge).
+  const faceColours = contact.map((c) => (typeof c === 'number' ? PENTA_DIE_CONTACT_CLASSES[c].colour : PENTA_DIE_OPEN_COLOURS[c]));
+  const faceMarks = spec.faces.map((f, fi) => (typeof contact[fi] === 'number' ? markedEdge(k, spec, fi) : null));
+  return [id, { ...spec, faceColours, faceMarks, pentaHepta: { key: k, contact } }];
 }));
 export const PENTA_HEPTA_ADDITION_IDS = Object.keys(PENTA_HEPTA_ADDITIONS);

@@ -32,14 +32,15 @@ export function kitFrame(nodes, specs, kit) {
   const ours = nodes.filter((n) => shapes.has(n.shape) && specs[n.shape]);
   if (!ours.length) return null;
   let best = null;
+  // middles worked out once each (a recipe of over a thousand pieces, the Penta-die's, would otherwise redo them per pair)
+  const ourMids = ours.map((m) => middle(specs[m.shape], m.transform.position, m.transform.quaternion));
   for (const n of ours.slice(0, 3)) {
     for (const e of kit.entries) {
       if (e.shape !== n.shape) continue;
       const q = qmul(n.transform.quaternion, qinv(e.quaternion));
       const p = n.transform.position.map((x, k) => x - rotate(q, e.position)[k]);
-      const plan = placedPlan(kit, { q, p });
-      const hits = ours.filter((m) => { const c = middle(specs[m.shape], m.transform.position, m.transform.quaternion);
-        return plan.some((s) => s.shape === m.shape && dist(middle(specs[s.shape], s.position, s.quaternion), c) < 1e-4); }).length;
+      const plan = placedPlan(kit, { q, p }).map((s) => ({ shape: s.shape, mid: specs[s.shape] ? middle(specs[s.shape], s.position, s.quaternion) : null }));
+      const hits = ours.filter((m, i) => plan.some((s) => s.shape === m.shape && s.mid && dist(s.mid, ourMids[i]) < 1e-4)).length;
       if (!best || hits > best.hits) best = { q, p, hits };
       if (best.hits === ours.length) return best;
     }

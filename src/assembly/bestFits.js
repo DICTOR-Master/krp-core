@@ -51,7 +51,9 @@ function outsidePoints(spec, position, quaternion) {
   });
 }
 
-export function bestFits(nodes, specs, { near, chosen = null, preferred = [], count = 3, maxFaces = 12, shapes = null } = {}) {
+// `prefer(targetNode, targetFace, shape, position, quaternion)`: placements it accepts come first, before the faces-closed count
+// (the Penta-die heptahedra: the true die contacts, same colour and marks lined up; DICTO 2026-12-05).
+export function bestFits(nodes, specs, { near, chosen = null, preferred = [], count = 3, maxFaces = 12, shapes = null, prefer = null } = {}) {
   const built = nodes.filter((n) => specs[n.shape]).map((n) => ({ n, spec: specs[n.shape], solid: placedSolid(specs[n.shape], n.transform.position, n.transform.quaternion) }));
   if (!built.length) return [];
   const centre = (b) => b.n.transform.position;
@@ -88,14 +90,15 @@ export function bestFits(nodes, specs, { near, chosen = null, preferred = [], co
       for (const o of incoming.flatMap((k) => faceAttachOptions(target, fi, M, spec, [k]))) {
         const position = o.position.toArray(), quaternion = o.quaternion.toArray();
         const closes = outsidePoints(spec, position, quaternion).filter((p) => insideBuild(p, null)).length;
-        found.push({ shape: id, position, quaternion, closes, from: [b.n.id], d: Math.hypot(...position.map((v, k) => v - mid[k])) });
+        const first = prefer && prefer(b.n, fi, id, position, quaternion) ? 0 : 1;
+        found.push({ shape: id, position, quaternion, closes, first, from: [b.n.id], d: Math.hypot(...position.map((v, k) => v - mid[k])) });
       }
     }
   }
   // Most faces closed first; then the chosen shape, shapes already in the build, the ones you use (preferred), the plainer piece
   // (fewer corners); then nearest the hand. Only as many as needed are tested for overlap, best first.
   const inBuild = new Set(nodes.map((n) => n.shape)), liked = new Set(preferred);
-  const rank = (f) => [-f.closes, f.shape === chosen ? 0 : 1, inBuild.has(f.shape) ? 0 : 1, liked.has(f.shape) ? 0 : 1, specs[f.shape].vertices.length, f.d];
+  const rank = (f) => [f.first, -f.closes, f.shape === chosen ? 0 : 1, inBuild.has(f.shape) ? 0 : 1, liked.has(f.shape) ? 0 : 1, specs[f.shape].vertices.length, f.d];
   found.sort((x, y) => { const a = rank(x), c = rank(y); for (let i = 0; i < a.length; i++) if (a[i] !== c[i]) return a[i] - c[i]; return 0; });
   const out = [], perShape = new Map();
   const clashes = (f) => {
@@ -112,5 +115,5 @@ export function bestFits(nodes, specs, { near, chosen = null, preferred = [], co
     perShape.set(f.shape, k + 1);
     out.push(f);
   }
-  return out.map(({ d, mid, ...slot }) => slot);
+  return out.map(({ d, mid, first, ...slot }) => slot);
 }
