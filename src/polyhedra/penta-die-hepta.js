@@ -12,7 +12,10 @@
  *     face point the corner mean, its three outer corners cut a third of the way along the edges; 3 triangles, 3 pentagons,
  *     1 hexagon. R from the 12 regular faces (60 pieces), S, A, B from the 60 irregular faces (60, 60 + 60, 60 + 60). All
  *     four fill space by #126 Corollary 2 (Lean `corollary2`): R and S (each with a mirror plane) with copies of themselves;
- *     A and B are chiral and fill space together with their mirror twins A' and B' (also pieces of the die).
+ *     A and B are chiral and fill space together with their mirror twins A' and B' (also pieces of the die; here as pieces of
+ *     their own, A_TWIN and B_TWIN, so both hands can be placed).
+ * Building: every face of every shape can be attached in Polyhedraverse's free build (all faces eligible, none routed through
+ * the DICTO Heptahedra recipes); a face takes any piece with a congruent face.
  * Scale: the die's regular pentagons have the app's edge 1. Each shape is centred on the mean of its corners (the die on its
  * centre); faces wound outward (all are convex). `pentaHepta.key` names the shape (the app's names in seven languages).
  * Not yet exact: double-precision coordinates of one member, to be settled exactly later.
@@ -54,13 +57,19 @@ const RAW = {
 
 /** Scale to the app's edge: the die's regular pentagon edge (0.3254836599151113 in the study frame) becomes 1. */
 export const PENTA_DIE_SCALE = 3.072350852453877;
-/** The shapes, in list order: the die, the symmetry heptahedron, then the #126 kinds R, S, A, B. */
-export const PENTA_HEPTA_KEYS = ['DIE', 'SYM', 'R', 'S', 'A', 'B'];
-const NAME = { DIE: 'Penta-die', SYM: 'Penta-die symmetry heptahedron', R: 'Penta-die heptahedron R', S: 'Penta-die heptahedron S', A: 'Penta-die heptahedron A', B: 'Penta-die heptahedron B' };
+/** The shapes, in list order: the die, the symmetry heptahedron, the #126 kinds R, S, A, B, and the mirror twins A' and B' as
+ *  pieces of their own (both hands, to build with; DICTO 2026-12-05). */
+export const PENTA_HEPTA_KEYS = ['DIE', 'SYM', 'R', 'S', 'A', 'B', 'A_TWIN', 'B_TWIN'];
+const NAME = { DIE: 'Penta-die', SYM: 'Penta-die symmetry heptahedron', R: 'Penta-die heptahedron R', S: 'Penta-die heptahedron S', A: 'Penta-die heptahedron A', B: 'Penta-die heptahedron B', A_TWIN: "Penta-die heptahedron A′ (mirror twin of A)", B_TWIN: "Penta-die heptahedron B′ (mirror twin of B)" };
 // Neutral tones (no element colours): slate for the die's regular-face kind R, tans for the others.
-const TONE = { DIE: 0xcebb96, SYM: 0xcebb96, R: 0x8c98aa, S: 0xdecca6, A: 0xc9b084, B: 0xb09268 };
+const TONE = { DIE: 0xcebb96, SYM: 0xcebb96, R: 0x8c98aa, S: 0xdecca6, A: 0xc9b084, B: 0xb09268, A_TWIN: 0xa18d6a, B_TWIN: 0x8d7553 };   // twins a shade darker, as in the study's render
 /** Whether copies of the shape (with its mirror twin where named) fill space. */
-export const PENTA_HEPTA_FILLS = { DIE: false, SYM: false, R: true, S: true, A: 'with its mirror twin', B: 'with its mirror twin' };
+export const PENTA_HEPTA_FILLS = { DIE: false, SYM: false, R: true, S: true, A: 'with its mirror twin', B: 'with its mirror twin', A_TWIN: 'with its mirror twin', B_TWIN: 'with its mirror twin' };
+// A mirror twin: the piece reflected in a plane (x -> -x); its faces are wound outward again below. Any reflection gives the
+// twin up to a turn (the die's own A' and B' are the images of A and B in the face's mirror).
+const twin = ({ vertices, faces }) => ({ vertices: vertices.map(([x, y, z]) => [-x, y, z]), faces });
+RAW.A_TWIN = twin(RAW.A);
+RAW.B_TWIN = twin(RAW.B);
 
 // Wind every face outward (each shape is convex: outward = away from its centroid).
 function outward(V, faces) {

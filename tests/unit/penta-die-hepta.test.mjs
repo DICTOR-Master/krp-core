@@ -24,7 +24,7 @@ test('registered in their own family, right after the DICTO Heptahedra, with a s
 });
 
 test('faces closed, flat, convex, wound outward; face types', () => {
-  const want = { DIE: null, SYM: '3344446', R: '3335556', S: '3335556', A: '3335556', B: '3335556' };
+  const want = { DIE: null, SYM: '3344446', R: '3335556', S: '3335556', A: '3335556', B: '3335556', A_TWIN: '3335556', B_TWIN: '3335556' };
   for (const k of PENTA_HEPTA_KEYS) {
     const s = S(k), V = s.vertices, edges = new Map();
     if (want[k]) assert.equal(s.faces.map((f) => f.length).sort().join(''), want[k], k);
@@ -52,4 +52,19 @@ test('the die: 72 pentagons, 110 corners, regular pentagons of edge 1; volumes 6
   assert.ok(Math.abs(60 * volume(S('SYM')) - vD) < 1e-9 * vD, 'sixty symmetry heptahedra make the die');
   const v126 = 60 * volume(S('R')) + 60 * volume(S('S')) + 120 * volume(S('A')) + 120 * volume(S('B'));
   assert.ok(Math.abs(v126 - (8 / 9) * vD) < 1e-9 * vD, 'the 360 #126 heptahedra are 8/9 of the die');
+});
+
+test("the twins A' and B': mirror images of A and B (same volume and edge lengths, not directly congruent)", () => {
+  const edgeLens = (s) => s.edges.map(([a, b]) => Math.hypot(...sub(s.vertices[a], s.vertices[b]))).sort((x, y) => x - y);
+  // a chirality sign: the triple product of the kept corner -> the three cut triangles' centres, in triangle order by area
+  const sign = (s) => { const V = s.vertices, tri = s.faces.filter((f) => f.length === 3), hex = s.faces.find((f) => f.length === 6);
+    const kept = V.findIndex((_, i) => !hex.includes(i) && s.faces.filter((f) => f.includes(i)).every((f) => f.length === 5));
+    const area = (f) => Math.hypot(...cross(sub(V[f[1]], V[f[0]]), sub(V[f[2]], V[f[0]])));
+    const c = tri.sort((f, g) => area(f) - area(g)).map((f) => sub(f.reduce((t, i) => t.map((x, k) => x + V[i][k] / 3), [0, 0, 0]), V[kept]));
+    return Math.sign(dot(c[0], cross(c[1], c[2]))); };
+  for (const [k, kt] of [['A', 'A_TWIN'], ['B', 'B_TWIN']]) {
+    assert.ok(Math.abs(volume(S(k)) - volume(S(kt))) < 1e-12, kt);
+    assert.ok(edgeLens(S(k)).every((x, i) => Math.abs(x - edgeLens(S(kt))[i]) < 1e-12), kt);
+    assert.equal(sign(S(k)), -sign(S(kt)), `${kt} the other hand`);
+  }
 });
