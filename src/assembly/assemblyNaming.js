@@ -249,16 +249,20 @@ const KIND_ADJECTIVE = {
  * order), for a stable, unsurprising read as pieces get added.
  */
 function describeGenerically(root, nodes, connections) {
-    const byId = new Map(nodes.map((n) => [n.id, n]));
-    const groups = [];
+    // Count the PIECES, not the connections (DICTO 2026-12-05: "always these builds count wrong"): a piece whose connection was
+    // orphaned, or that was placed without one (Best fits, Copy build, a closing piece), still belongs to the build. Each piece is
+    // listed under its own live connection's kind, else face-attached; the root is named first and never counted again.
+    const kindOf = new Map();
     for (const c of connections) {
-        if (c.orphaned)
+        if (!c.orphaned && !kindOf.has(c.nodeB))
+            kindOf.set(c.nodeB, c.kind ?? 'vertex');
+    }
+    const groups = [];
+    for (const n of nodes) {
+        if (n.id === root.id)
             continue;
-        const child = byId.get(c.nodeB);
-        if (!child)
-            continue;
-        const kind = c.kind ?? 'vertex';
-        const childName = shapeName(child.shape);
+        const kind = kindOf.get(n.id) ?? 'face';
+        const childName = shapeName(n.shape);
         const existing = groups.find((g) => g.kind === kind && g.childName === childName);
         if (existing)
             existing.count += 1;
