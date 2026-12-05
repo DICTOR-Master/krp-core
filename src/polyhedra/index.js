@@ -37,6 +37,7 @@ import { STAR_KITS } from './star-kits.js';
 import { MOSSERI_SADOC_ADDITIONS, MOSSERI_SADOC_ADDITION_IDS } from './mosseri-sadoc.js';
 import { REULEAUX_ADDITIONS, REULEAUX_ADDITION_IDS } from './reuleaux.js';
 import { HEPTA_ADDITIONS, HEPTA_ADDITION_IDS } from './hepta.js';
+import { PENTA_HEPTA_ADDITIONS, PENTA_HEPTA_ADDITION_IDS } from './penta-die-hepta.js';
 import { TRANSITIONAL_ADDITIONS, TRANSITIONAL_IDS } from './transitional.js';
 import { BRIDGE_ADDITIONS, BRIDGE_ADDITION_IDS } from './bridges.js';
 import { STELLATION_ADDITIONS, STELLATION_IDS } from './stellations/index.js';
@@ -74,6 +75,8 @@ export { GREAT_ICO_ADDITIONS, GREAT_ICO_ADDITION_IDS } from './great-icosahedron
 export { REULEAUX_ADDITIONS, REULEAUX_ADDITION_IDS, REULEAUX_RAW, REULEAUX_Q, reuleauxId } from './reuleaux.js';
 // The DICTO Heptahedra (DICTO 2026-11-30, paper #126): one space-filling heptahedron for each Platonic solid, D I C T O.
 export { HEPTA_ADDITIONS, HEPTA_ADDITION_IDS, HEPTA_SOLID_KEYS, HEPTA_COLOURS, HEPTA_TETRAHEDRON, heptaTetrahedra, heptaPiece, heptaCell, heptaReflected, heptaId } from './hepta.js';
+// Penta-die heptahedra (study; DICTO 2026-12-05): the Penta-die, its symmetry heptahedron and its four #126 heptahedra.
+export { PENTA_HEPTA_ADDITIONS, PENTA_HEPTA_ADDITION_IDS, PENTA_HEPTA_KEYS, PENTA_HEPTA_FILLS, PENTA_DIE_SCALE, pentaHeptaId } from './penta-die-hepta.js';
 export { MOSSERI_SADOC_ADDITIONS, MOSSERI_SADOC_ADDITION_IDS, MOSSERI_SADOC_TILES, MOSSERI_SADOC_IDS, mosseriSadocTile } from './mosseri-sadoc.js';
 // The kits: the 13s and the octet's (kits13.js), the CLEO sphere's (DICTO 2026-10-14, cleo-sphere.js), and Cleo Towers and the OG core
 // of Aktis beside it (DICTO 2026-10-20, cleo-towers.js).
@@ -113,6 +116,7 @@ export const POLYHEDRA = {
   ...MOSSERI_SADOC_ADDITIONS,
   ...REULEAUX_ADDITIONS,
   ...HEPTA_ADDITIONS,
+  ...PENTA_HEPTA_ADDITIONS,
   ...TRANSITIONAL_ADDITIONS,
   ...BRIDGE_ADDITIONS,
   ...STELLATION_ADDITIONS,
@@ -138,6 +142,7 @@ export const POLYHEDRON_IDS = [
   ...MOSSERI_SADOC_ADDITION_IDS,
   ...REULEAUX_ADDITION_IDS,
   ...HEPTA_ADDITION_IDS,
+  ...PENTA_HEPTA_ADDITION_IDS,
   ...TRANSITIONAL_IDS,
   ...BRIDGE_ADDITION_IDS,
   ...STELLATION_IDS,
