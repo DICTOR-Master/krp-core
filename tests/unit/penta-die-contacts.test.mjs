@@ -2,12 +2,14 @@
 // marks of penta-die-hepta.js (DICTO 2026-12-05: "difficult without a colour map"; approved: true-contact colours plus edge marks).
 // Checks: 360 pieces (60 of each building kind), 540 contacts in 7 classes up to Ih and 9 up to its rotations, as in PENTA_DIE_CONTACT_CLASSES; each face's class
 // as in PENTA_DIE_FACE_CONTACT; every true contact pairs equal colours and aligned marks; negative controls (a mark moved by one edge,
-// a face of another class); the programmed builds (360 body + 1080 shell 1) on the exact pieces, each step meeting the build.
+// a face of another class); the programmed builds (360 body + 1080 shell 1) on the exact pieces, each step meeting the build; the 360
+// flips (point reflections through the parallelepiped centres) on the exact flipped pieces, R->R, S->S, A->A', B->B', each meeting
+// its piece hexagon to hexagon, none coinciding with a body or shell piece (negative control: A's own shape misses A's flip).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { POLYHEDRA, pentaHeptaId } from '../../src/polyhedra/index.js';
 import { PENTA_DIE_CONTACT_CLASSES, PENTA_DIE_FACE_CONTACT, PENTA_DIE_OPEN_COLOURS } from '../../src/polyhedra/penta-die-hepta.js';
-import { pentaDieAssembly, pentaDieContactClasses, pentaDieSymmetries, pentaDieMarksAlign, pentaDieRecipes, placedCorners, quatOf, PENTA_DIE_PIECE_KEYS } from '../../src/polyhedra/penta-die-contacts.js';
+import { pentaDieAssembly, pentaDieContactClasses, pentaDieSymmetries, pentaDieMarksAlign, pentaDieRecipes, placedCorners, quatOf, PENTA_DIE_PIECE_KEYS, PENTA_DIE_FLIP_KIND, flipCorners } from '../../src/polyhedra/penta-die-contacts.js';
 
 const S = (k) => POLYHEDRA[pentaHeptaId(k)];
 const sub = (a, b) => a.map((x, i) => x - b[i]);
@@ -116,4 +118,30 @@ test('the programmed builds: 360 body + 1080 shell 1 on the exact pieces, all di
     const P = placed[n], d = Math.hypot(...P.V[0]);
     assert.ok(placed.slice(0, n).some((Q) => Math.abs(Math.hypot(...Q.V[0]) - d) < 4 && tris(Q).some((T) => onFace(P, centre(T)))), `shell step ${n}`);
   }
+});
+
+test('the flips: 360, each its piece turned over onto its own hexagon, the kind R->R, S->S, A->A\u2032, B->B\u2032, on the exact flipped corners', () => {
+  const { body, shell1, flips } = pentaDieRecipes();
+  assert.equal(flips.length, 360);
+  const err = (e, exact = e.exact) => Math.max(...placedCorners(POLYHEDRA[e.shape], e.position, e.quaternion).map((p, i) => Math.hypot(...sub(p, exact[i]))));
+  const keyOf = (V) => V.map((v) => v.map((x) => (Math.abs(x) < 5e-7 ? 0 : x).toFixed(6)).join(',')).sort().join(';');
+  // the exact flip of each body piece, from its tetrahedron's cut corners (F, a, b: the corners of the piece's die face triangle)
+  const D = POLYHEDRA[pentaHeptaId('DIE')], cut = [];
+  D.faces.forEach((f) => { const F = f.reduce((s, i) => s.map((x, k) => x + D.vertices[i][k] / f.length), [0, 0, 0]); f.forEach((ia, m) => cut.push([F, D.vertices[ia], D.vertices[f[(m + 1) % f.length]]])); });
+  const index = new Map(pieces.map((p, i) => [keyOf(p.vertices), i]));
+  const hexOf = (V, F) => keyOf(F.find((f) => f.length === 6).map((i) => V[i]));
+  body.forEach((b, n) => {
+    const i = index.get(keyOf(b.exact)), p = pieces[i], fl = flips[n];
+    assert.equal(fl.shape, pentaHeptaId(PENTA_DIE_FLIP_KIND[p.kind]));
+    assert.equal(keyOf(fl.exact), keyOf(flipCorners(p.vertices, cut[i])), `flip ${n} is the exact flipped piece`);
+    assert.ok(err(fl) < 1e-9, `flip ${n} placed to 1e-9`);
+    // meets its piece hexagon to hexagon
+    assert.equal(hexOf(fl.exact, POLYHEDRA[fl.shape].faces), hexOf(p.vertices, POLYHEDRA[pentaHeptaId(p.kind)].faces));
+  });
+  assert.deepEqual(Object.fromEntries(['R', 'S', 'A', 'B', 'A_TWIN', 'B_TWIN'].map((k) => [k, flips.filter((e) => e.shape === pentaHeptaId(k)).length])), { R: 60, S: 60, A: 60, B: 60, A_TWIN: 60, B_TWIN: 60 });
+  assert.equal(new Set([...body, ...shell1, ...flips].map((e) => keyOf(e.exact))).size, 1800);
+  // negative controls: the flip of an A placed as an A (not A') misses its corners; a flip placed by the piece's own quaternion misses
+  const n = body.findIndex((e) => e.shape === pentaHeptaId('A')), fa = flips[n];
+  assert.ok(err({ ...fa, shape: pentaHeptaId('A') }) > 1e-3);
+  assert.ok(err({ ...fa, quaternion: body[n].quaternion }) > 1e-3);
 });

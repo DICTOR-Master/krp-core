@@ -194,7 +194,8 @@ export function pentaDieMarksAlign(sa, pa, qa, fa, sb, pb, qb, tol = 1e-6) {
  *    the build face to face;
  *  - shell1: then DICTO's shell rule (study 2026-12-05-penta-die-heptahedra, penta_shells.py: each piece's copy moved by (2/3)(X - O)
  *    for its three cut corners X, 1080 new pieces, no overlaps); pit by pit (the pits in the order the body opens them), each copy
- *    after its piece, which it meets on that piece's pit wall.
+ *    after its piece, which it meets on that piece's pit wall;
+ *  - flips: each body piece's flip (turned over onto its own hexagon), in body order, each meeting its piece hexagon to hexagon.
  * Entries { shape, position, quaternion, move } in the app's frame and scale; also `exact`: the placed corners from the tetrahedra.
  */
 export function pentaDieRecipes() {
@@ -232,5 +233,20 @@ export function pentaDieRecipes() {
     const d = X.map((x) => (2 / 3) * x), p = pieces[i];
     shell.push(entry(p.kind, p.Q, add(p.t, d), 'shell', p.vertices.map((v) => add(v, d))));
   }
-  return { body: bodyEntries, shell1: shell, faceOrder };
+  // flips: each body piece turned over onto its own hexagon, its point reflection through the centre of its parallelepiped,
+  // c = (a1 + a2 + a3)/2 with ai = (2/3)(Xi - O), O the die's centre (study penta_flips.py: 360 flips, no overlaps with the body, each
+  // other or shell 1). A point reflection reverses handedness: the flip of R is an R, of S an S, of A an A', of B a B' (and back).
+  const flips = body.map((i) => {
+    const p = pieces[i], c = cornersOf[i].reduce((s, X) => add(s, X.map((x) => x / 3)), [0, 0, 0]);
+    const W = p.vertices.map((v) => sub(c.map((x) => 2 * x), v)), m = mean(W);
+    const kind = PENTA_DIE_FLIP_KIND[p.kind], spec = PENTA_HEPTA_ADDITIONS[pentaHeptaId(kind)];
+    const r = matchRotation(spec.vertices, W.map((v) => sub(v, m)));
+    if (!r) throw new Error(`the flip of ${p.kind} is not a ${kind}`);
+    return entry(kind, r.Q, m, 'flip', r.perm.map((j) => W[j]));
+  });
+  return { body: bodyEntries, shell1: shell, flips, faceOrder };
 }
+/** The kind of a piece's flip (its point reflection): R and S are their own mirror images, A and B swap with their twins. */
+export const PENTA_DIE_FLIP_KIND = { R: 'R', S: 'S', A: 'A_TWIN', B: 'B_TWIN', A_TWIN: 'A', B_TWIN: 'B' };
+/** A piece's flip, for checks: its corners reflected through the centre of its parallelepiped (O = 0, cut corners X). */
+export const flipCorners = (vertices, X) => { const c = X.reduce((s, x) => add(s, x.map((y) => y / 3)), [0, 0, 0]); return vertices.map((v) => sub(c.map((x) => 2 * x), v)); };
