@@ -3,7 +3,7 @@
  * per carbon atom, carry a real fullerene cage with its real bond proportions. One entry per cage in FULLERENE_CAGES (C60 first; C80,
  * C140 and others to follow), each with its solid, its tetrahedra (O, A, a, b), its building pieces and its true contacts.
  *
- * C60 (DICTO's "C60 (proportions) - Pentakis heptahedron"; studies 2026-12-06-atomic-correlation, last section, and
+ * C60 (DICTO's "C60 GBFCK-Heptahedron"; studies 2026-12-06-atomic-correlation, last section, and
  * 2026-12-06-c60-proportioned-heptahedra, scripts/c60_hepta.py, exact in Q(sqrt 5)):
  *   - the pentakis dodecahedron over the dodecahedron of edge 1 (corners (+-1, +-1, +-1) and the cyclic (0, +-1/phi, +-phi), scaled by
  *     phi/2), each face's apex at A = t c, c the face centre, t = a / inradius = (3 - phi) 139/145 = 1.324781210784584;
@@ -78,7 +78,7 @@ export const FULLERENE_CAGES = {
   C60: {
     keys: ['SOLID', 'K'],
     pieceKeys: ['K'],
-    names: { SOLID: 'Pentakis dodecahedron, C60 proportions', K: 'C60 (proportions) - Pentakis heptahedron' },
+    names: { SOLID: 'Pentakis dodecahedron, C60 proportions', K: 'C60 GBFCK-Heptahedron' },
     fills: { SOLID: false, K: true },
     build: () => { const P = pentakisDodecahedron(); return { solid: { vertices: P.vertices, faces: P.faces }, tetrahedra: P.tetrahedra }; },
     // 90 contacts, all pentagon on pentagon, in 2 classes up to the solid's rotations (and up to all its 120 symmetries), one per bond
