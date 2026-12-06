@@ -51,9 +51,11 @@ function outsidePoints(spec, position, quaternion) {
   });
 }
 
-// `prefer(targetNode, targetFace, shape, position, quaternion)`: placements it accepts come first, before the faces-closed count
+// `prefer(targetNode, targetFace, shape, position, quaternion)`: placements it accepts (true, or a rank: 0 first, then 1) come first,
+// before the faces-closed count, and on a face with such a placement the others are dropped; with `only`, every placement it does not
+// accept is dropped (the heptahedra study families: only placements from the verified build; DICTO 2026-12-06)
 // (the Penta-die heptahedra: the true die contacts, same colour and marks lined up; DICTO 2026-12-05).
-export function bestFits(nodes, specs, { near, chosen = null, preferred = [], count = 3, maxFaces = 12, shapes = null, prefer = null } = {}) {
+export function bestFits(nodes, specs, { near, chosen = null, preferred = [], count = 3, maxFaces = 12, shapes = null, prefer = null, only = false } = {}) {
   const built = nodes.filter((n) => specs[n.shape]).map((n) => ({ n, spec: specs[n.shape], solid: placedSolid(specs[n.shape], n.transform.position, n.transform.quaternion) }));
   if (!built.length) return [];
   const centre = (b) => b.n.transform.position;
@@ -90,11 +92,14 @@ export function bestFits(nodes, specs, { near, chosen = null, preferred = [], co
       for (const o of incoming.flatMap((k) => faceAttachOptions(target, fi, M, spec, [k]))) {
         const position = o.position.toArray(), quaternion = o.quaternion.toArray();
         const closes = outsidePoints(spec, position, quaternion).filter((p) => insideBuild(p, null)).length;
-        const first = prefer && prefer(b.n, fi, id, position, quaternion) ? 0 : 1;
-        found.push({ shape: id, position, quaternion, closes, first, from: [b.n.id], d: Math.hypot(...position.map((v, k) => v - mid[k])) });
+        const pr = prefer ? prefer(b.n, fi, id, position, quaternion) : false, first = pr === true ? 0 : typeof pr === 'number' ? pr : 2;
+        found.push({ shape: id, position, quaternion, closes, first, at: `${b.n.id}:${fi}`, from: [b.n.id], d: Math.hypot(...position.map((v, k) => v - mid[k])) });
       }
     }
   }
+  // With `prefer`: on a face that has a preferred placement, the others there are dropped (DICTO 2026-12-06: the true flip on a hexagon
+  // came with a turned look-alike).
+  if (prefer) { const hasTrue = new Set(found.filter((f) => f.first < 2).map((f) => f.at)); for (let i = found.length - 1; i >= 0; i--) if (found[i].first === 2 && (only || hasTrue.has(found[i].at))) found.splice(i, 1); }
   // Most faces closed first; then the chosen shape, shapes already in the build, the ones you use (preferred), the plainer piece
   // (fewer corners); then nearest the hand. Only as many as needed are tested for overlap, best first.
   const inBuild = new Set(nodes.map((n) => n.shape)), liked = new Set(preferred);
@@ -115,5 +120,5 @@ export function bestFits(nodes, specs, { near, chosen = null, preferred = [], co
     perShape.set(f.shape, k + 1);
     out.push(f);
   }
-  return out.map(({ d, mid, first, ...slot }) => slot);
+  return out.map(({ d, mid, first, at, ...slot }) => slot);
 }
