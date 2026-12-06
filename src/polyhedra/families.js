@@ -25,6 +25,7 @@ import { HEPTA_ADDITION_IDS } from './hepta.js';
 import { PENTA_HEPTA_ADDITION_IDS } from './penta-die-hepta.js';
 import { ARCH_HEPTA_ADDITION_IDS } from './archimedean-hepta.js';
 import { CAT_HEPTA_ADDITION_IDS } from './catalan-hepta.js';
+import { FULL_HEPTA_ADDITION_IDS } from './fullerene-hepta.js';
 import { RD_TARGET_ADDITION_IDS } from './miscellaneous/rd-targets/index.js';
 import { HEX_TARGET_ADDITION_IDS } from './miscellaneous/hex-targets/index.js';
 // Parallelohedra + Space-Filling Pairs moved up next to the classical
@@ -33,7 +34,7 @@ import { HEX_TARGET_ADDITION_IDS } from './miscellaneous/hex-targets/index.js';
 // companions are headline results, not catch-all add-ons. Wheel faces are
 // keyed by FamilyKey (PolyhedralWheel's FAMILY_FACE_SLOTS), not by this
 // order, so the wheel is unaffected.
-export const FAMILY_ORDER = ['DICTO_TRANSITIONAL', 'REULEAUX_PLATONIC', 'DICTO_HEPTAHEDRA', 'PENTA_DIE_HEPTAHEDRA', 'ARCHIMEDEAN_HEPTAHEDRA', 'CATALAN_HEPTAHEDRA',
+export const FAMILY_ORDER = ['DICTO_TRANSITIONAL', 'REULEAUX_PLATONIC', 'DICTO_HEPTAHEDRA', 'PENTA_DIE_HEPTAHEDRA', 'ARCHIMEDEAN_HEPTAHEDRA', 'CATALAN_HEPTAHEDRA', 'FULLERENE_HEPTAHEDRA',
   'DELTAHEDRA',
   'PLATONIC',
   'ARCHIMEDEAN',
@@ -93,6 +94,9 @@ export const FAMILY_META = {
   // Catalan heptahedra (study; DICTO 2026-12-06, name approved): the Catalan solids cut into DICTO Heptahedra as #126, the pentagonal
   // hexecontahedron first (catalan-hepta.js). A filled pentagon: its 60 pentagons.
   CATALAN_HEPTAHEDRA: { label: 'Catalan heptahedra (study)', symbol: '⬟' },
+  // Fullerene heptahedra (study; DICTO 2026-12-06, name by DICTO): solids cut into DICTO Heptahedra as #126, one piece per carbon atom, the
+  // pieces carrying a real fullerene cage in its real bond proportions; C60 first (fullerene-hepta.js, one entry per cage). A benzene ring.
+  FULLERENE_HEPTAHEDRA: { label: 'Fullerene heptahedra (study)', symbol: '⏣' },
   DELTAHEDRA: { label: 'Deltahedra', symbol: '△' },
   PLATONIC: { label: 'Platonic', symbol: '⬠' },
   ARCHIMEDEAN: { label: 'Archimedean', symbol: '⬡' },
@@ -207,6 +211,7 @@ const BASE_IDS = {
   PENTA_DIE_HEPTAHEDRA: PENTA_HEPTA_ADDITION_IDS,
   ARCHIMEDEAN_HEPTAHEDRA: ARCH_HEPTA_ADDITION_IDS,
   CATALAN_HEPTAHEDRA: CAT_HEPTA_ADDITION_IDS,
+  FULLERENE_HEPTAHEDRA: FULL_HEPTA_ADDITION_IDS,
   DELTAHEDRA: DELTAHEDRON_IDS,
   PLATONIC: PLATONIC_ADDITION_IDS,
   ARCHIMEDEAN: ARCHIMEDEAN_ADDITION_IDS,

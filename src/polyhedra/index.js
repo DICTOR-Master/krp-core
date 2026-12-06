@@ -40,6 +40,7 @@ import { HEPTA_ADDITIONS, HEPTA_ADDITION_IDS } from './hepta.js';
 import { PENTA_HEPTA_ADDITIONS, PENTA_HEPTA_ADDITION_IDS } from './penta-die-hepta.js';
 import { ARCH_HEPTA_ADDITIONS, ARCH_HEPTA_ADDITION_IDS } from './archimedean-hepta.js';
 import { CAT_HEPTA_ADDITIONS, CAT_HEPTA_ADDITION_IDS } from './catalan-hepta.js';
+import { FULL_HEPTA_ADDITIONS, FULL_HEPTA_ADDITION_IDS } from './fullerene-hepta.js';
 import { TRANSITIONAL_ADDITIONS, TRANSITIONAL_IDS } from './transitional.js';
 import { BRIDGE_ADDITIONS, BRIDGE_ADDITION_IDS } from './bridges.js';
 import { STELLATION_ADDITIONS, STELLATION_IDS } from './stellations/index.js';
@@ -83,6 +84,8 @@ export { PENTA_HEPTA_ADDITIONS, PENTA_HEPTA_ADDITION_IDS, PENTA_HEPTA_KEYS, PENT
 export { ARCH_HEPTA_ADDITIONS, ARCH_HEPTA_ADDITION_IDS, ARCH_HEPTA_KEYS, ARCH_HEPTA_PIECE_KEYS, ARCH_HEPTA_FILLS, archHeptaId } from './archimedean-hepta.js';
 // Catalan heptahedra (study; DICTO 2026-12-06): the pentagonal hexecontahedron and its #126 heptahedra S (three places) and L, L'.
 export { CAT_HEPTA_ADDITIONS, CAT_HEPTA_ADDITION_IDS, CAT_HEPTA_KEYS, CAT_HEPTA_PIECE_KEYS, CAT_HEPTA_FILLS, catHeptaId } from './catalan-hepta.js';
+// Fullerene heptahedra (study; DICTO 2026-12-06): one entry per cage, C60 first (the C60-proportioned pentakis dodecahedron and its piece).
+export { FULL_HEPTA_ADDITIONS, FULL_HEPTA_ADDITION_IDS, FULL_HEPTA_PIECE_IDS, FULLERENE_CAGES, FULLERENE_CAGE_KEYS, fullHeptaId } from './fullerene-hepta.js';
 export { MOSSERI_SADOC_ADDITIONS, MOSSERI_SADOC_ADDITION_IDS, MOSSERI_SADOC_TILES, MOSSERI_SADOC_IDS, mosseriSadocTile } from './mosseri-sadoc.js';
 // The kits: the 13s and the octet's (kits13.js), the CLEO sphere's (DICTO 2026-10-14, cleo-sphere.js), and Cleo Towers and the OG core
 // of Aktis beside it (DICTO 2026-10-20, cleo-towers.js).
@@ -125,6 +128,7 @@ export const POLYHEDRA = {
   ...PENTA_HEPTA_ADDITIONS,
   ...ARCH_HEPTA_ADDITIONS,
   ...CAT_HEPTA_ADDITIONS,
+  ...FULL_HEPTA_ADDITIONS,
   ...TRANSITIONAL_ADDITIONS,
   ...BRIDGE_ADDITIONS,
   ...STELLATION_ADDITIONS,
@@ -153,6 +157,7 @@ export const POLYHEDRON_IDS = [
   ...PENTA_HEPTA_ADDITION_IDS,
   ...ARCH_HEPTA_ADDITION_IDS,
   ...CAT_HEPTA_ADDITION_IDS,
+  ...FULL_HEPTA_ADDITION_IDS,
   ...TRANSITIONAL_IDS,
   ...BRIDGE_ADDITION_IDS,
   ...STELLATION_IDS,
