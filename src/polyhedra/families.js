@@ -96,7 +96,8 @@ export const FAMILY_META = {
   CATALAN_HEPTAHEDRA: { label: 'Catalan heptahedra (study)', symbol: '⬟' },
   // Fullerene heptahedra (study; DICTO 2026-12-06, name by DICTO): solids cut into DICTO Heptahedra as #126, one piece per carbon atom, the
   // pieces carrying a real fullerene cage in its real bond proportions; C60 first (fullerene-hepta.js, one entry per cage). A benzene ring.
-  FULLERENE_HEPTAHEDRA: { label: 'Fullerene heptahedra (study)', symbol: '⏣' },
+  // DICTO 2026-12-06 named the family the GBFCK group: Goldberg (1937 polyhedra), Buckminster Fuller (geodesic domes), Caspar and Klug (1962 virus shells).
+  FULLERENE_HEPTAHEDRA: { label: 'GBFCK group (study)', symbol: '⏣' },
   DELTAHEDRA: { label: 'Deltahedra', symbol: '△' },
   PLATONIC: { label: 'Platonic', symbol: '⬠' },
   ARCHIMEDEAN: { label: 'Archimedean', symbol: '⬡' },
