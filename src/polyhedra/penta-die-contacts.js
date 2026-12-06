@@ -33,8 +33,8 @@ export const PENTA_DIE_PIECE_KEYS = ['R', 'S', 'A', 'B', 'A_TWIN', 'B_TWIN'];
 // An orthonormal frame (rows) from two vectors, right-handed.
 const frame = (u, v) => { const e1 = unit(u), e3 = unit(cross(u, v)); return [e1, cross(e3, e1), e3]; };
 
-// The rotation Q (proper) with Q * P[i] = W[perm[i]] for all i (both point sets centred), or null.
-function matchRotation(P, W, tol = 1e-7) {
+// The rotation Q (proper) with Q * P[i] = W[perm[i]] for all i (both point sets centred), or null (also used by archimedean-contacts.js).
+export function matchRotation(P, W, tol = 1e-7) {
   const a = 0;
   let b = 1; P.forEach((p, i) => { if (norm(sub(p, P[a])) > norm(sub(P[b], P[a]))) b = i; });
   let c = -1, best = 0;

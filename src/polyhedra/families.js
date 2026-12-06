@@ -23,6 +23,7 @@ import { MOSSERI_SADOC_IDS } from './mosseri-sadoc.js';
 import { REULEAUX_ADDITION_IDS } from './reuleaux.js';
 import { HEPTA_ADDITION_IDS } from './hepta.js';
 import { PENTA_HEPTA_ADDITION_IDS } from './penta-die-hepta.js';
+import { ARCH_HEPTA_ADDITION_IDS } from './archimedean-hepta.js';
 import { RD_TARGET_ADDITION_IDS } from './miscellaneous/rd-targets/index.js';
 import { HEX_TARGET_ADDITION_IDS } from './miscellaneous/hex-targets/index.js';
 // Parallelohedra + Space-Filling Pairs moved up next to the classical
@@ -31,7 +32,7 @@ import { HEX_TARGET_ADDITION_IDS } from './miscellaneous/hex-targets/index.js';
 // companions are headline results, not catch-all add-ons. Wheel faces are
 // keyed by FamilyKey (PolyhedralWheel's FAMILY_FACE_SLOTS), not by this
 // order, so the wheel is unaffected.
-export const FAMILY_ORDER = ['DICTO_TRANSITIONAL', 'REULEAUX_PLATONIC', 'DICTO_HEPTAHEDRA', 'PENTA_DIE_HEPTAHEDRA',
+export const FAMILY_ORDER = ['DICTO_TRANSITIONAL', 'REULEAUX_PLATONIC', 'DICTO_HEPTAHEDRA', 'PENTA_DIE_HEPTAHEDRA', 'ARCHIMEDEAN_HEPTAHEDRA',
   'DELTAHEDRA',
   'PLATONIC',
   'ARCHIMEDEAN',
@@ -85,6 +86,9 @@ export const FAMILY_META = {
   // the Penta-die, its symmetry heptahedron (60 make the die; does not fill space) and its four #126 heptahedra R, S, A, B
   // (penta-die-hepta.js). A die face with five pips: the Penta-die.
   PENTA_DIE_HEPTAHEDRA: { label: 'Penta-die heptahedra (study)', symbol: '⚄' },
+  // Archimedean heptahedra (study; DICTO 2026-12-06, name approved): the Archimedean solids cut into DICTO Heptahedra as #126, the
+  // truncated icosahedron first (archimedean-hepta.js). A hexagon outline: the truncated icosahedron's hexagons.
+  ARCHIMEDEAN_HEPTAHEDRA: { label: 'Archimedean heptahedra (study)', symbol: '⎔' },
   DELTAHEDRA: { label: 'Deltahedra', symbol: '△' },
   PLATONIC: { label: 'Platonic', symbol: '⬠' },
   ARCHIMEDEAN: { label: 'Archimedean', symbol: '⬡' },
@@ -197,6 +201,7 @@ const BASE_IDS = {
   REULEAUX_PLATONIC: REULEAUX_ADDITION_IDS,
   DICTO_HEPTAHEDRA: HEPTA_ADDITION_IDS,
   PENTA_DIE_HEPTAHEDRA: PENTA_HEPTA_ADDITION_IDS,
+  ARCHIMEDEAN_HEPTAHEDRA: ARCH_HEPTA_ADDITION_IDS,
   DELTAHEDRA: DELTAHEDRON_IDS,
   PLATONIC: PLATONIC_ADDITION_IDS,
   ARCHIMEDEAN: ARCHIMEDEAN_ADDITION_IDS,
