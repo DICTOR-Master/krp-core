@@ -34,7 +34,7 @@ import { HEX_TARGET_ADDITION_IDS } from './miscellaneous/hex-targets/index.js';
 // companions are headline results, not catch-all add-ons. Wheel faces are
 // keyed by FamilyKey (PolyhedralWheel's FAMILY_FACE_SLOTS), not by this
 // order, so the wheel is unaffected.
-export const FAMILY_ORDER = ['DICTO_TRANSITIONAL', 'REULEAUX_PLATONIC', 'DICTO_HEPTAHEDRA', 'PENTA_DIE_HEPTAHEDRA', 'ARCHIMEDEAN_HEPTAHEDRA', 'CATALAN_HEPTAHEDRA', 'FULLERENE_HEPTAHEDRA',
+export const FAMILY_ORDER = ['DICTO_TRANSITIONAL', 'REULEAUX_PLATONIC', 'DICTO_HEPTAHEDRA', 'ARCHIMEDEAN_HEPTAHEDRA', 'CATALAN_HEPTAHEDRA', 'PENTA_DIE_HEPTAHEDRA', 'FULLERENE_HEPTAHEDRA',
   'DELTAHEDRA',
   'PLATONIC',
   'ARCHIMEDEAN',
@@ -87,17 +87,17 @@ export const FAMILY_META = {
   // Penta-die heptahedra (study; DICTO 2026-12-05: "a study branch, an odd branch for now, to be settled exactly later"):
   // the Penta-die, its symmetry heptahedron (60 make the die; does not fill space) and its four #126 heptahedra R, S, A, B
   // (penta-die-hepta.js). A die face with five pips: the Penta-die.
-  PENTA_DIE_HEPTAHEDRA: { label: 'Penta-die heptahedra (study)', symbol: '⚄' },
+  PENTA_DIE_HEPTAHEDRA: { label: 'Penta-die heptahedra', symbol: '⚄' },
   // Archimedean heptahedra (study; DICTO 2026-12-06, name approved): the Archimedean solids cut into DICTO Heptahedra as #126, the
   // truncated icosahedron first (archimedean-hepta.js). A hexagon outline: the truncated icosahedron's hexagons.
-  ARCHIMEDEAN_HEPTAHEDRA: { label: 'Archimedean heptahedra (study)', symbol: '⎔' },
+  ARCHIMEDEAN_HEPTAHEDRA: { label: 'Archimedean heptahedra', symbol: '⎔' },
   // Catalan heptahedra (study; DICTO 2026-12-06, name approved): the Catalan solids cut into DICTO Heptahedra as #126, the pentagonal
   // hexecontahedron first (catalan-hepta.js). A filled pentagon: its 60 pentagons.
-  CATALAN_HEPTAHEDRA: { label: 'Catalan heptahedra (study)', symbol: '⬟' },
+  CATALAN_HEPTAHEDRA: { label: 'Catalan heptahedra', symbol: '⬟' },
   // Fullerene heptahedra (study; DICTO 2026-12-06, name by DICTO): solids cut into DICTO Heptahedra as #126, one piece per carbon atom, the
   // pieces carrying a real fullerene cage in its real bond proportions; C60 first (fullerene-hepta.js, one entry per cage). A benzene ring.
   // DICTO 2026-12-06 named the family the GBFCK group: Goldberg (1937 polyhedra), Buckminster Fuller (geodesic domes), Caspar and Klug (1962 virus shells).
-  FULLERENE_HEPTAHEDRA: { label: 'GBFCK group (study)', symbol: '⏣' },
+  FULLERENE_HEPTAHEDRA: { label: 'GBFCK group', symbol: '⏣' },
   DELTAHEDRA: { label: 'Deltahedra', symbol: '△' },
   PLATONIC: { label: 'Platonic', symbol: '⬠' },
   ARCHIMEDEAN: { label: 'Archimedean', symbol: '⬡' },
@@ -209,9 +209,11 @@ const BASE_IDS = {
   DICTO_TRANSITIONAL: TRANSITIONAL_IDS,
   REULEAUX_PLATONIC: REULEAUX_ADDITION_IDS,
   DICTO_HEPTAHEDRA: HEPTA_ADDITION_IDS,
-  PENTA_DIE_HEPTAHEDRA: PENTA_HEPTA_ADDITION_IDS,
+  // The RD heptahedra (RD_H and its twin, built in penta-die-hepta.js) belong with the Catalan solids: the rhombic dodecahedron is
+  // Catalan (DICTO 2026-12-07, go-live order). The Penta-die family keeps only its own pieces.
+  PENTA_DIE_HEPTAHEDRA: PENTA_HEPTA_ADDITION_IDS.filter((id) => !/RD_H/.test(id)),
   ARCHIMEDEAN_HEPTAHEDRA: ARCH_HEPTA_ADDITION_IDS,
-  CATALAN_HEPTAHEDRA: CAT_HEPTA_ADDITION_IDS,
+  CATALAN_HEPTAHEDRA: [...CAT_HEPTA_ADDITION_IDS, ...PENTA_HEPTA_ADDITION_IDS.filter((id) => /RD_H/.test(id))],
   FULLERENE_HEPTAHEDRA: FULL_HEPTA_ADDITION_IDS,
   DELTAHEDRA: DELTAHEDRON_IDS,
   PLATONIC: PLATONIC_ADDITION_IDS,
