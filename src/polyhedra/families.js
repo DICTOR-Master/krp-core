@@ -209,11 +209,12 @@ const BASE_IDS = {
   DICTO_TRANSITIONAL: TRANSITIONAL_IDS,
   REULEAUX_PLATONIC: REULEAUX_ADDITION_IDS,
   DICTO_HEPTAHEDRA: HEPTA_ADDITION_IDS,
-  // The RD heptahedra (RD_H and its twin, built in penta-die-hepta.js) belong with the Catalan solids: the rhombic dodecahedron is
-  // Catalan (DICTO 2026-12-07, go-live order). The Penta-die family keeps only its own pieces.
-  PENTA_DIE_HEPTAHEDRA: PENTA_HEPTA_ADDITION_IDS.filter((id) => !/RD_H/.test(id)),
+  // The RD and RT heptahedra (RD_H, RT_H and their twins, built in penta-die-hepta.js) belong with the Catalan solids: the rhombic
+  // dodecahedron and the rhombic triacontahedron are Catalan (DICTO 2026-12-07, go-live order; RT 2026-12-09). The Penta-die family
+  // keeps only its own pieces.
+  PENTA_DIE_HEPTAHEDRA: PENTA_HEPTA_ADDITION_IDS.filter((id) => !/R[DT]_H/.test(id)),
   ARCHIMEDEAN_HEPTAHEDRA: ARCH_HEPTA_ADDITION_IDS,
-  CATALAN_HEPTAHEDRA: [...CAT_HEPTA_ADDITION_IDS, ...PENTA_HEPTA_ADDITION_IDS.filter((id) => /RD_H/.test(id))],
+  CATALAN_HEPTAHEDRA: [...CAT_HEPTA_ADDITION_IDS, ...PENTA_HEPTA_ADDITION_IDS.filter((id) => /R[DT]_H/.test(id))],
   FULLERENE_HEPTAHEDRA: FULL_HEPTA_ADDITION_IDS,
   DELTAHEDRA: DELTAHEDRON_IDS,
   PLATONIC: PLATONIC_ADDITION_IDS,
