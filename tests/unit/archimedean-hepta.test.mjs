@@ -4,6 +4,9 @@
 // hexagons of edge 1, 60 corners; 60 P + 120 H = 8/9 of the solid's volume (125 + 43 sqrt 5)/4; HP and HH the same corners; each piece
 // has a mirror (achiral, tested by searching its improper symmetries); P and H are not congruent.
 import { test } from 'node:test';
+// Go-live order (DICTO 2026-12-07, krp-core ec055be): DICTO, Archimedean, Catalan, Penta-die, GBFCK; '(study)' dropped; the RD heptahedra in
+// the Catalan family; the families built up (DICTO 2026-12-10, family-hepta.js) join the Archimedean and Catalan families.
+import { FAM_HEPTA_ARCH_IDS } from '../../src/polyhedra/family-hepta.js';
 import assert from 'node:assert/strict';
 import { POLYHEDRA, POLYHEDRON_IDS, ARCH_HEPTA_ADDITION_IDS, ARCH_HEPTA_KEYS, archHeptaId } from '../../src/polyhedra/index.js';
 import { FAMILY_ORDER, FAMILY_META, familiesFor, familyIds } from '../../src/polyhedra/families.js';
@@ -15,13 +18,13 @@ const cross = (u, w) => [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u
 const volume = ({ vertices: V, faces: F }) => F.reduce((t, f) => { for (let m = 1; m + 1 < f.length; m++) t += dot(V[f[0]], cross(V[f[m]], V[f[m + 1]])); return t; }, 0) / 6;
 const S = (k) => POLYHEDRA[archHeptaId(k)];
 
-test('registered in their own family, right after the Penta-die heptahedra, with a symbol of their own', () => {
+test('registered in their own family, right after the DICTO Heptahedra, with a symbol of their own', () => {
   assert.deepEqual(ARCH_HEPTA_ADDITION_IDS, ARCH_HEPTA_KEYS.map(archHeptaId));
-  assert.equal(FAMILY_ORDER[FAMILY_ORDER.indexOf('PENTA_DIE_HEPTAHEDRA') + 1], 'ARCHIMEDEAN_HEPTAHEDRA');
-  assert.equal(FAMILY_META.ARCHIMEDEAN_HEPTAHEDRA.label, 'Archimedean heptahedra (study)');
+  assert.equal(FAMILY_ORDER[FAMILY_ORDER.indexOf('DICTO_HEPTAHEDRA') + 1], 'ARCHIMEDEAN_HEPTAHEDRA');
+  assert.equal(FAMILY_META.ARCHIMEDEAN_HEPTAHEDRA.label, 'Archimedean heptahedra');
   const sym = FAMILY_META.ARCHIMEDEAN_HEPTAHEDRA.symbol;
   assert.equal(Object.values(FAMILY_META).filter((m) => m.symbol === sym).length, 1);
-  assert.deepEqual([...familyIds('ARCHIMEDEAN_HEPTAHEDRA')].sort(), [...ARCH_HEPTA_ADDITION_IDS].sort());
+  assert.deepEqual([...familyIds('ARCHIMEDEAN_HEPTAHEDRA')].sort(), [...ARCH_HEPTA_ADDITION_IDS, ...FAM_HEPTA_ARCH_IDS].sort());
   for (const id of ARCH_HEPTA_ADDITION_IDS) { assert.ok(POLYHEDRON_IDS.includes(id)); assert.deepEqual(familiesFor(id), ['ARCHIMEDEAN_HEPTAHEDRA']); }
 });
 

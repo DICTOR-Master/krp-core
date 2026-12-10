@@ -3,6 +3,9 @@
 // Checks: faces closed, flat, convex and wound outward; the die 72 pentagons and 110 corners, its regular pentagons of edge 1;
 // 60 symmetry heptahedra = the die's volume; 60 R + 60 S + 120 A + 120 B = 8/9 of the die's volume (the #126 cut).
 import { test } from 'node:test';
+// Go-live order (DICTO 2026-12-07, krp-core ec055be): DICTO, Archimedean, Catalan, Penta-die, GBFCK; '(study)' dropped; the RD heptahedra in
+// the Catalan family; the families built up (DICTO 2026-12-10, family-hepta.js) join the Archimedean and Catalan families.
+
 import assert from 'node:assert/strict';
 import { POLYHEDRA, POLYHEDRON_IDS, PENTA_HEPTA_ADDITION_IDS, PENTA_HEPTA_KEYS, pentaHeptaId } from '../../src/polyhedra/index.js';
 import { FAMILY_ORDER, FAMILY_META, familiesFor, familyIds } from '../../src/polyhedra/families.js';
@@ -13,14 +16,14 @@ const cross = (u, w) => [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u
 const volume = ({ vertices: V, faces: F }) => F.reduce((t, f) => { for (let m = 1; m + 1 < f.length; m++) t += dot(V[f[0]], cross(V[f[m]], V[f[m + 1]])); return t; }, 0) / 6;
 const S = (k) => POLYHEDRA[pentaHeptaId(k)];
 
-test('registered in their own family, right after the DICTO Heptahedra, with a symbol of their own', () => {
+test('registered in their own family, right after the Catalan heptahedra, with a symbol of their own', () => {
   assert.deepEqual(PENTA_HEPTA_ADDITION_IDS, PENTA_HEPTA_KEYS.map(pentaHeptaId));
-  assert.equal(FAMILY_ORDER[FAMILY_ORDER.indexOf('DICTO_HEPTAHEDRA') + 1], 'PENTA_DIE_HEPTAHEDRA');
-  assert.equal(FAMILY_META.PENTA_DIE_HEPTAHEDRA.label, 'Penta-die heptahedra (study)');
+  assert.equal(FAMILY_ORDER[FAMILY_ORDER.indexOf('CATALAN_HEPTAHEDRA') + 1], 'PENTA_DIE_HEPTAHEDRA');
+  assert.equal(FAMILY_META.PENTA_DIE_HEPTAHEDRA.label, 'Penta-die heptahedra');
   const sym = FAMILY_META.PENTA_DIE_HEPTAHEDRA.symbol;
   assert.equal(Object.values(FAMILY_META).filter((m) => m.symbol === sym).length, 1);
-  assert.deepEqual([...familyIds('PENTA_DIE_HEPTAHEDRA')].sort(), [...PENTA_HEPTA_ADDITION_IDS].sort());
-  for (const id of PENTA_HEPTA_ADDITION_IDS) { assert.ok(POLYHEDRON_IDS.includes(id)); assert.deepEqual(familiesFor(id), ['PENTA_DIE_HEPTAHEDRA']); }
+  assert.deepEqual([...familyIds('PENTA_DIE_HEPTAHEDRA')].sort(), PENTA_HEPTA_ADDITION_IDS.filter((id) => !/RD_H/.test(id)).sort());
+  for (const id of PENTA_HEPTA_ADDITION_IDS) { assert.ok(POLYHEDRON_IDS.includes(id)); assert.deepEqual(familiesFor(id), [/RD_H/.test(id) ? 'CATALAN_HEPTAHEDRA' : 'PENTA_DIE_HEPTAHEDRA']); }
 });
 
 test('faces closed, flat, convex, wound outward; face types', () => {

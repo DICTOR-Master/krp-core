@@ -5,6 +5,10 @@
 // insphere point on the mirror line, corners B..E on a circle round it); 300 tetrahedra, 60 per place; 180 S + 120 L = 8/9 of the solid;
 // S1 = S2 = S3 one shape; chirality tested by searching improper symmetries: S has a mirror, L and L' have none and are mirror images.
 import { test } from 'node:test';
+// Go-live order (DICTO 2026-12-07, krp-core ec055be): DICTO, Archimedean, Catalan, Penta-die, GBFCK; '(study)' dropped; the RD heptahedra in
+// the Catalan family; the families built up (DICTO 2026-12-10, family-hepta.js) join the Archimedean and Catalan families.
+import { FAM_HEPTA_CAT_IDS } from '../../src/polyhedra/family-hepta.js';
+import { PENTA_HEPTA_ADDITION_IDS } from '../../src/polyhedra/penta-die-hepta.js';
 import assert from 'node:assert/strict';
 import { POLYHEDRA, POLYHEDRON_IDS, CAT_HEPTA_ADDITION_IDS, CAT_HEPTA_KEYS, catHeptaId } from '../../src/polyhedra/index.js';
 import { FAMILY_ORDER, FAMILY_META, familiesFor, familyIds } from '../../src/polyhedra/families.js';
@@ -21,10 +25,10 @@ const S = (k) => POLYHEDRA[catHeptaId(k)];
 test('registered in their own family, right after the Archimedean heptahedra, with a symbol of their own', () => {
   assert.deepEqual(CAT_HEPTA_ADDITION_IDS, CAT_HEPTA_KEYS.map(catHeptaId));
   assert.equal(FAMILY_ORDER[FAMILY_ORDER.indexOf('ARCHIMEDEAN_HEPTAHEDRA') + 1], 'CATALAN_HEPTAHEDRA');
-  assert.equal(FAMILY_META.CATALAN_HEPTAHEDRA.label, 'Catalan heptahedra (study)');
+  assert.equal(FAMILY_META.CATALAN_HEPTAHEDRA.label, 'Catalan heptahedra');
   const sym = FAMILY_META.CATALAN_HEPTAHEDRA.symbol;
   assert.equal(Object.values(FAMILY_META).filter((m) => m.symbol === sym).length, 1);
-  assert.deepEqual([...familyIds('CATALAN_HEPTAHEDRA')].sort(), [...CAT_HEPTA_ADDITION_IDS].sort());
+  assert.deepEqual([...familyIds('CATALAN_HEPTAHEDRA')].sort(), [...CAT_HEPTA_ADDITION_IDS, ...PENTA_HEPTA_ADDITION_IDS.filter((id) => /RD_H/.test(id)), ...FAM_HEPTA_CAT_IDS].sort());
   for (const id of CAT_HEPTA_ADDITION_IDS) { assert.ok(POLYHEDRON_IDS.includes(id)); assert.deepEqual(familiesFor(id), ['CATALAN_HEPTAHEDRA']); }
 });
 

@@ -5,6 +5,9 @@
 // 1.45 / 1.39, the same t found by bisection on the bonds, equal bonds at t = 3 - phi; 60 tetrahedra, one kind, 60 heptahedra = 8/9 of
 // the solid (study values); chirality tested by searching improper symmetries: one mirror, achiral.
 import { test } from 'node:test';
+// Go-live order (DICTO 2026-12-07, krp-core ec055be): DICTO, Archimedean, Catalan, Penta-die, GBFCK; '(study)' dropped; the RD heptahedra in
+// the Catalan family; the families built up (DICTO 2026-12-10, family-hepta.js) join the Archimedean and Catalan families.
+
 import assert from 'node:assert/strict';
 import { POLYHEDRA, POLYHEDRON_IDS, FULL_HEPTA_ADDITION_IDS, FULLERENE_CAGES, fullHeptaId } from '../../src/polyhedra/index.js';
 import { FAMILY_ORDER, FAMILY_META, familiesFor, familyIds } from '../../src/polyhedra/families.js';
@@ -19,17 +22,17 @@ const volume = ({ vertices: V, faces: F }) => F.reduce((t, f) => { for (let m = 
 const S = (k) => POLYHEDRA[fullHeptaId('C60', k)];
 const PHI = (1 + Math.sqrt(5)) / 2;
 
-test('registered in their own family, right after the Catalan heptahedra, with a symbol of their own; one entry per cage', () => {
+test('registered in their own family, right after the Penta-die heptahedra, with a symbol of their own; one entry per cage', () => {
   assert.deepEqual(FULL_HEPTA_ADDITION_IDS, Object.keys(FULLERENE_CAGES).flatMap((c) => FULLERENE_CAGES[c].keys.map((k) => fullHeptaId(c, k))));
   assert.deepEqual(FULL_HEPTA_ADDITION_IDS.slice(0, 2), ['FULL_HEPTA_C60_SOLID', 'FULL_HEPTA_C60_K']);
   assert.deepEqual(FULL_HEPTA_PIECE_IDS, ['FULL_HEPTA_C60_K']);
-  assert.equal(FAMILY_ORDER[FAMILY_ORDER.indexOf('CATALAN_HEPTAHEDRA') + 1], 'FULLERENE_HEPTAHEDRA');
-  assert.equal(FAMILY_META.FULLERENE_HEPTAHEDRA.label, 'Fullerene heptahedra (study)');
+  assert.equal(FAMILY_ORDER[FAMILY_ORDER.indexOf('PENTA_DIE_HEPTAHEDRA') + 1], 'FULLERENE_HEPTAHEDRA');
+  assert.equal(FAMILY_META.FULLERENE_HEPTAHEDRA.label, 'GBFCK group');
   const sym = FAMILY_META.FULLERENE_HEPTAHEDRA.symbol;
   assert.equal(Object.values(FAMILY_META).filter((m) => m.symbol === sym).length, 1);
   assert.deepEqual([...familyIds('FULLERENE_HEPTAHEDRA')].sort(), [...FULL_HEPTA_ADDITION_IDS].sort());
   for (const id of FULL_HEPTA_ADDITION_IDS) { assert.ok(POLYHEDRON_IDS.includes(id)); assert.deepEqual(familiesFor(id), ['FULLERENE_HEPTAHEDRA']); }
-  assert.equal(S('K').name, 'C60 (proportions) - Pentakis heptahedron');
+  assert.equal(S('K').name, 'C60 GBFCK-Heptahedron');   // renamed by DICTO (krp-core f8df2f7)
   assert.equal(S('SOLID').name, 'Pentakis dodecahedron, C60 proportions');
 });
 
