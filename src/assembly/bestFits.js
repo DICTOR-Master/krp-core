@@ -55,7 +55,16 @@ function outsidePoints(spec, position, quaternion) {
 // before the faces-closed count, and on a face with such a placement the others are dropped; with `only`, every placement it does not
 // accept is dropped (the heptahedra study families: only placements from the verified build; DICTO 2026-12-06)
 // (the Penta-die heptahedra: the true die contacts, same colour and marks lined up; DICTO 2026-12-05).
-export function bestFits(nodes, specs, { near, chosen = null, preferred = [], count = 3, maxFaces = 12, shapes = null, prefer = null, only = false } = {}) {
+// When the faces nearest the hand offer nothing, look further out (DICTO 2026-12-11: "i just repeatedly touch the yellow highlighted
+// piece"; C60 stopped where the outward layer ended, its next pieces lying farther from the last one). Only the empty case is widened:
+// whenever the nearest faces give a suggestion, the result is exactly as before.
+export function bestFits(nodes, specs, opts = {}) {
+  const maxFaces = opts.maxFaces ?? 12;
+  let out = bestFitsWithin(nodes, specs, { ...opts, maxFaces });
+  for (const k of [4, 16, Infinity]) { if (out.length) break; out = bestFitsWithin(nodes, specs, { ...opts, maxFaces: maxFaces * k }); }
+  return out;
+}
+function bestFitsWithin(nodes, specs, { near, chosen = null, preferred = [], count = 3, maxFaces = 12, shapes = null, prefer = null, only = false } = {}) {
   const built = nodes.filter((n) => specs[n.shape]).map((n) => ({ n, spec: specs[n.shape], solid: placedSolid(specs[n.shape], n.transform.position, n.transform.quaternion) }));
   if (!built.length) return [];
   const centre = (b) => b.n.transform.position;
