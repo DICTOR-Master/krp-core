@@ -224,6 +224,8 @@ for (const [solid, kind] of FAM_HEPTA_SOLIDS) {
     FAM_HEPTA_FILLS[id] = shapes[x.si].achiral ? true : 'with its mirror twin';
     pieces.push(id);
   }
+  // each piece's flip (its point reflection, #126): an achiral piece's is a turned copy of itself, a chiral one's is its mirror twin
+  for (const id of pieces) { const tw = id.endsWith('_TWIN') ? id.slice(0, -5) : `${id}_TWIN`; FAM_HEPTA_ADDITIONS[id].famHepta.flip = FAM_HEPTA_FILLS[id] === true ? id : (pieces.includes(tw) ? tw : id); }
   FAM_HEPTA_DESTINATIONS[dest] = pieces;
   (kind === 'A' ? FAM_HEPTA_ARCH_IDS : FAM_HEPTA_CAT_IDS).push(...pieces, dest);
 }

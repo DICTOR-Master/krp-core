@@ -18,6 +18,7 @@ export function flipPartnerId(spec) {
   if (spec?.pentaHepta?.contact) return pentaHeptaId(PENTA_DIE_FLIP_KIND[spec.pentaHepta.key]);
   if (spec?.archHepta?.contact) return archHeptaId(TI_FLIP_KIND[spec.archHepta.key]);
   if (spec?.catHepta?.contact) return catHeptaId(PH_FLIP_KIND[spec.catHepta.key]);
+  if (spec?.famHepta?.contact) return spec.famHepta.flip;   // the families built up (family-hepta.js)
   if (spec?.fullHepta?.contact) return fullHeptaId(spec.fullHepta.cage, FULLERENE_CAGES[spec.fullHepta.cage].flipKind[spec.fullHepta.key]);
   return null;
 }
