@@ -25,6 +25,7 @@ import { HEPTA_ADDITION_IDS } from './hepta.js';
 import { PENTA_HEPTA_ADDITION_IDS } from './penta-die-hepta.js';
 import { ARCH_HEPTA_ADDITION_IDS } from './archimedean-hepta.js';
 import { CAT_HEPTA_ADDITION_IDS } from './catalan-hepta.js';
+import { FAM_HEPTA_ARCH_IDS, FAM_HEPTA_CAT_IDS } from './family-hepta.js';
 import { FULL_HEPTA_ADDITION_IDS } from './fullerene-hepta.js';
 import { RD_TARGET_ADDITION_IDS } from './miscellaneous/rd-targets/index.js';
 import { HEX_TARGET_ADDITION_IDS } from './miscellaneous/hex-targets/index.js';
@@ -212,8 +213,9 @@ const BASE_IDS = {
   // The RD heptahedra (RD_H and its twin, built in penta-die-hepta.js) belong with the Catalan solids: the rhombic dodecahedron is
   // Catalan (DICTO 2026-12-07, go-live order). The Penta-die family keeps only its own pieces.
   PENTA_DIE_HEPTAHEDRA: PENTA_HEPTA_ADDITION_IDS.filter((id) => !/RD_H/.test(id)),
-  ARCHIMEDEAN_HEPTAHEDRA: ARCH_HEPTA_ADDITION_IDS,
-  CATALAN_HEPTAHEDRA: [...CAT_HEPTA_ADDITION_IDS, ...PENTA_HEPTA_ADDITION_IDS.filter((id) => /RD_H/.test(id))],
+  // DICTO 2026-12-10 "build the families up properly": the other Archimedean and Catalan solids (family-hepta.js), in the study's order.
+  ARCHIMEDEAN_HEPTAHEDRA: [...ARCH_HEPTA_ADDITION_IDS, ...FAM_HEPTA_ARCH_IDS],
+  CATALAN_HEPTAHEDRA: [...CAT_HEPTA_ADDITION_IDS, ...PENTA_HEPTA_ADDITION_IDS.filter((id) => /RD_H/.test(id)), ...FAM_HEPTA_CAT_IDS],
   FULLERENE_HEPTAHEDRA: FULL_HEPTA_ADDITION_IDS,
   DELTAHEDRA: DELTAHEDRON_IDS,
   PLATONIC: PLATONIC_ADDITION_IDS,
