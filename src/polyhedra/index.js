@@ -84,7 +84,7 @@ export { PENTA_HEPTA_ADDITIONS, PENTA_HEPTA_ADDITION_IDS, PENTA_HEPTA_KEYS, PENT
 // Archimedean heptahedra (study; DICTO 2026-12-06): the truncated icosahedron and its #126 heptahedra P and H (H in two places).
 export { ARCH_HEPTA_ADDITIONS, ARCH_HEPTA_ADDITION_IDS, ARCH_HEPTA_KEYS, ARCH_HEPTA_PIECE_KEYS, ARCH_HEPTA_FILLS, archHeptaId } from './archimedean-hepta.js';
 // Catalan heptahedra (study; DICTO 2026-12-06): the pentagonal hexecontahedron and its #126 heptahedra S (three places) and L, L'.
-export { FAM_HEPTA_ADDITIONS, FAM_HEPTA_ADDITION_IDS, FAM_HEPTA_DESTINATIONS, FAM_HEPTA_FILLS, FAM_HEPTA_SOLIDS, FAM_HEPTA_ARCH_IDS, FAM_HEPTA_CAT_IDS, cutSolid } from './family-hepta.js';
+export { FAM_HEPTA_ADDITIONS, FAM_HEPTA_ADDITION_IDS, FAM_HEPTA_DESTINATIONS, FAM_HEPTA_FILLS, FAM_HEPTA_SOLIDS, FAM_HEPTA_ARCH_IDS, FAM_HEPTA_CAT_IDS, FAM_HEPTA_CONTACT_CLASSES, FAM_OPEN_COLOURS, cutSolid, contactsOf, famMarksAlign } from './family-hepta.js';
 export { CAT_HEPTA_ADDITIONS, CAT_HEPTA_ADDITION_IDS, CAT_HEPTA_KEYS, CAT_HEPTA_PIECE_KEYS, CAT_HEPTA_FILLS, catHeptaId } from './catalan-hepta.js';
 // Fullerene heptahedra (study; DICTO 2026-12-06): one entry per cage, C60 first (the C60-proportioned pentakis dodecahedron and its piece).
 export { FULL_HEPTA_ADDITIONS, FULL_HEPTA_ADDITION_IDS, FULL_HEPTA_PIECE_IDS, FULLERENE_CAGES, FULLERENE_CAGE_KEYS, fullHeptaId } from './fullerene-hepta.js';
